@@ -1,0 +1,431 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="description" content="Tundr. — AI client funnels, chatbots, and automation built with no-code." />
+  <title>Tundr. — AI Client Funnels & Automation</title>
+
+  <!-- Rounded font -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --orange:#ff6f3c;
+      --purple:#7b2cbf;
+      --bg-dark:#0b0b0d;
+      --card:#0f0f12;
+      --muted:#cfc7ff;
+      --glass: rgba(255,255,255,0.06);
+      --radius: 18px;
+      --container:1200px;
+    }
+
+    /* Reset & base */
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;
+      font-family: 'Poppins', system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      color: #fff;
+      background: linear-gradient(180deg,#05050a 0%, #0b0b0d 100%);
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      line-height:1.4;
+    }
+
+    a{color:inherit;text-decoration:none}
+    .container{max-width:var(--container);margin:0 auto;padding:0 24px}
+
+    /* Header */
+    header{
+      position:sticky;
+      top:0;
+      z-index:60;
+      backdrop-filter: blur(6px);
+      background: linear-gradient(180deg, rgba(10,10,12,0.6), rgba(10,10,12,0.35));
+      border-bottom: 1px solid rgba(255,255,255,0.03);
+    }
+    .nav {
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:16px;
+      padding:18px 0;
+    }
+    .brand{font-weight:800;font-size:20px;letter-spacing:0.6px;display:flex;align-items:center;gap:12px}
+    .logo-dot{
+      width:36px;height:36px;border-radius:10px;background:linear-gradient(135deg,var(--orange),var(--purple));
+      display:inline-block;box-shadow: 0 8px 30px rgba(123,44,191,0.18);
+    }
+
+    nav ul{list-style:none;display:flex;gap:18px;align-items:center;margin:0;padding:0}
+    nav a{font-weight:600;opacity:0.95;padding:8px;border-radius:12px}
+    nav a:hover{background:rgba(255,255,255,0.03)}
+
+    .cta-primary{
+      background:linear-gradient(90deg,var(--orange),var(--purple));
+      color:#fff;padding:10px 18px;border-radius:999px;border:none;font-weight:700;cursor:pointer;
+      box-shadow: 0 8px 30px rgba(123,44,191,0.18);transition:transform .18s ease, box-shadow .18s ease;
+    }
+    .cta-primary:hover{transform:translateY(-3px); box-shadow: 0 18px 50px rgba(123,44,191,0.22)}
+
+    /* Hero */
+    .hero{
+      min-height:78vh;
+      display:grid;
+      grid-template-columns:1fr;
+      align-items:center;
+      padding:56px 0;
+      position:relative;
+      overflow:hidden;
+    }
+
+    /* decorative background blobs */
+    .blob{
+      position:absolute;filter:blur(60px);opacity:0.9;transform:translate3d(0,0,0);
+      mix-blend-mode:screen;pointer-events:none;
+    }
+    .blob.a{width:600px;height:600px;right:-120px;top:-120px;background:radial-gradient(circle at 30% 30%, var(--orange), transparent 40%);}
+    .blob.b{width:520px;height:520px;left:-140px;bottom:-120px;background:radial-gradient(circle at 60% 60%, var(--purple), transparent 40%);}
+
+    .hero-inner{display:grid;grid-template-columns:1fr 460px;gap:36px;align-items:center;max-width:var(--container);margin:0 auto;padding:0 24px;width:100%}
+    @media (max-width:920px){ .hero-inner{grid-template-columns:1fr} }
+
+    .hero-copy h1{
+      font-size: clamp(32px, 6vw, 56px);
+      line-height:1.01;
+      letter-spacing: -1px;
+      margin:0 0 18px;
+      font-weight:800;
+      text-transform:uppercase;
+      background: linear-gradient(90deg, #fff 0%, #f0e9ff 100%);
+      -webkit-background-clip: text;
+      background-clip:text;
+      color: transparent;
+    }
+    .hero-copy p{color:var(--muted);font-size:1.05rem;margin-bottom:20px;max-width:66ch}
+    .kpis{display:flex;gap:18px;margin-top:18px;flex-wrap:wrap}
+    .kpi{background:var(--glass);padding:12px 14px;border-radius:14px;font-weight:700;color:#fff;min-width:120px;text-align:center}
+
+    .hero-cta{display:flex;gap:12px;align-items:center;margin-top:20px;flex-wrap:wrap}
+    .ghost{background:transparent;border:1px solid rgba(255,255,255,0.08);padding:10px 16px;border-radius:14px;color:#fff;cursor:pointer}
+
+    /* demo card / chatbot mock */
+    .demo-card{
+      background: linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.01));
+      border-radius:20px;padding:18px;border:1px solid rgba(255,255,255,0.04);
+      box-shadow: 0 10px 40px rgba(3,3,3,0.6);
+      transform-origin:center;
+    }
+    .demo-top{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+    .demo-top .avatar{width:48px;height:48px;border-radius:12px;background:linear-gradient(90deg,var(--orange),var(--purple));box-shadow:0 8px 30px rgba(123,44,191,0.12)}
+    .demo-msg{background:rgba(255,255,255,0.03);padding:10px;border-radius:12px;color:var(--muted)}
+    .demo-body{margin-top:6px}
+    .demo-action{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
+    .demo-btn{background:rgba(255,255,255,0.03);padding:8px 12px;border-radius:12px;border:1px solid rgba(255,255,255,0.03);cursor:pointer}
+
+    /* Services */
+    section.services{padding:68px 0}
+    .section-title{font-size:28px;font-weight:800;text-align:center;margin-bottom:26px}
+    .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;max-width:1100px;margin:18px auto}
+    @media (max-width:980px){ .grid{grid-template-columns:repeat(2,1fr)} }
+    @media (max-width:640px){ .grid{grid-template-columns:1fr} }
+
+    .card{
+      background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      padding:22px;border-radius:18px;border:1px solid rgba(255,255,255,0.03);
+      transition: transform .28s ease, box-shadow .28s ease;
+    }
+    .card:hover{transform:translateY(-10px);box-shadow:0 20px 40px rgba(3,3,3,0.6)}
+    .card h3{margin:0 0 10px;color:var(--orange);font-weight:800}
+    .card p{margin:0;color:var(--muted);font-size:0.98rem}
+
+    /* Mid CTA */
+    .mid-cta{padding:56px 0;text-align:center;background: linear-gradient(90deg, rgba(123,44,191,0.08), rgba(255,111,60,0.04));border-top:1px solid rgba(255,255,255,0.02);border-bottom:1px solid rgba(255,255,255,0.02)}
+    .mid-cta h2{font-size:26px;margin-bottom:8px}
+    .mid-cta p{color:var(--muted);margin-bottom:18px}
+
+    /* Stats */
+    .stats{display:flex;gap:18px;justify-content:center;flex-wrap:wrap;margin-top:18px}
+    .stat{background:linear-gradient(90deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));padding:18px;border-radius:14px;min-width:150px}
+    .stat .num{font-weight:800;font-size:20px;color:var(--purple)}
+    .stat .label{color:var(--muted);font-size:0.9rem}
+
+    /* About + Contact */
+    .two-col{display:grid;grid-template-columns:1fr 420px;gap:30px;max-width:var(--container);margin:0 auto;padding:56px 24px}
+    @media (max-width:920px){ .two-col{grid-template-columns:1fr} }
+
+    .about h3{font-size:22px;color:#fff;margin-bottom:12px}
+    .about p{color:var(--muted);margin-bottom:12px}
+
+    form.card form {display:flex;flex-direction:column;gap:10px}
+    input[type="text"], input[type="email"], textarea{
+      padding:12px;border-radius:12px;border:1px solid rgba(255,255,255,0.04);background:transparent;color:#fff;outline:none;
+    }
+    textarea{min-height:120px;resize:vertical}
+    .form-send{display:flex;gap:10px;align-items:center}
+    .btn-secondary{background:transparent;border:1px solid rgba(255,255,255,0.06);padding:10px 14px;border-radius:12px;color:#fff;cursor:pointer}
+
+    /* footer */
+    footer{padding:28px 0;text-align:center;color:#bfc6ff;background:linear-gradient(180deg, transparent, rgba(0,0,0,0.3))}
+
+    /* reveal animations */
+    .reveal{opacity:0;transform:translateY(12px);transition:opacity .6s ease, transform .6s ease}
+    .reveal.visible{opacity:1;transform:none}
+
+    /* small utilities */
+    .muted{color:var(--muted)}
+    .center{text-align:center}
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header>
+    <div class="container nav" role="navigation" aria-label="Main navigation">
+      <div class="brand" aria-hidden="true">
+        <span class="logo-dot" aria-hidden="true"></span>
+        <span>Tundr.</span>
+      </div>
+
+      <nav aria-label="primary">
+        <ul>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#contact">Contact</a></li>
+          <li><button class="cta-primary" onclick="scrollToContact()">Get a Free Consultation</button></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <main>
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="blob a" aria-hidden="true"></div>
+      <div class="blob b" aria-hidden="true"></div>
+
+      <div class="hero-inner">
+        <div class="hero-copy">
+          <h1 id="hero-title" class="reveal">Get More Clients While You Sleep</h1>
+          <p class="reveal">We build AI client funnels, chatbots and no-code automations for coaches, course creators and small businesses — to capture, qualify, and convert leads automatically.</p>
+
+          <div class="hero-cta reveal">
+            <button class="cta-primary" onclick="scrollToContact()">Start a Project</button>
+            <button class="ghost" onclick="openDemo()">Try Live Demo</button>
+          </div>
+
+          <div class="kpis reveal" aria-hidden="true">
+            <div class="kpi">⚡ Launch in 7 days</div>
+            <div class="kpi">💬 24/7 lead capture</div>
+            <div class="kpi">📈 ROI-focused</div>
+          </div>
+        </div>
+
+        <aside class="demo-card reveal" aria-label="Demo chatbot preview">
+          <div class="demo-top">
+            <div class="avatar" aria-hidden="true"></div>
+            <div>
+              <div style="font-weight:700"> Tundr AI Assistant</div>
+              <div class="muted" style="font-size:12px">Sample conversation • interactive demo</div>
+            </div>
+          </div>
+
+          <div class="demo-body">
+            <div class="demo-msg">Hi! I'm the virtual assistant — I can answer questions, recommend the right program, and book a free call.</div>
+            <div style="margin-top:8px" class="muted">Try these quick actions:</div>
+
+            <div class="demo-action">
+              <button class="demo-btn" onclick="fakeAction('programs')">See Programs</button>
+              <button class="demo-btn" onclick="fakeAction('book')">Book a Free Call</button>
+              <button class="demo-btn" onclick="fakeAction('faq')">Ask a Question</button>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- SERVICES -->
+    <section id="services" class="services reveal" aria-labelledby="services-title">
+      <div class="container">
+        <div class="section-title" id="services-title">Our Services</div>
+
+        <div class="grid">
+          <article class="card reveal">
+            <h3>AI Client Funnels</h3>
+            <p>Lead capture → qualification → scheduling. Turn casual visitors into booked calls using an AI-first funnel tailored for coaches.</p>
+          </article>
+
+          <article class="card reveal">
+            <h3>Chatbots & Conversational AI</h3>
+            <p>Deploy human-like assistants on your website, WhatsApp, or Instagram to answer FAQs and nurture leads 24/7.</p>
+          </article>
+
+          <article class="card reveal">
+            <h3>Automation & Integrations</h3>
+            <p>No-code workflows that connect your tools (Calendly, Airtable, Google Sheets, Email, CRMs) to free up hours every week.</p>
+          </article>
+
+          <article class="card reveal">
+            <h3>Content Systems</h3>
+            <p>AI-generated social posts, email sequences and short-form videos — scheduled automatically so you stay visible without the grind.</p>
+          </article>
+
+          <article class="card reveal">
+            <h3>Templateized Solutions</h3>
+            <p>Fast, reusable funnels for coaches (business, wellness, career) so delivery time is measured in hours — not weeks.</p>
+          </article>
+
+          <article class="card reveal">
+            <h3>Consulting & Training</h3>
+            <p>Strategy sessions and white-glove onboarding so your team knows how to get the most from AI & automation.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- MID CTA -->
+    <section class="mid-cta reveal" aria-hidden="true">
+      <div class="container center">
+        <h2>Ready to automate your client journey?</h2>
+        <p class="muted">Book a short strategy call and we’ll design an AI funnel tailored to your offers and audience.</p>
+        <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
+          <button class="cta-primary" onclick="scrollToContact()">Book a Free Strategy Call</button>
+          <button class="btn-secondary" onclick="openPricing()">See Pricing</button>
+        </div>
+
+        <div class="stats" style="margin-top:18px">
+          <div class="stat">
+            <div class="num">500+</div>
+            <div class="label">Leads automated</div>
+          </div>
+          <div class="stat">
+            <div class="num">30%</div>
+            <div class="label">Avg conversion lift</div>
+          </div>
+          <div class="stat">
+            <div class="num">7 days</div>
+            <div class="label">Typical launch</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT + CONTACT -->
+    <section id="about" class="reveal">
+      <div class="two-col" aria-labelledby="about-title">
+        <div class="about">
+          <h3 id="about-title">About Tundr. AI Agency</h3>
+          <p class="muted">We are a boutique AI & no-code agency focused on helping coaches and creators scale with intelligent automation. Our approach blends conversion-first strategy, human-centered prompts, and robust no-code pipelines so you get measurable results fast.</p>
+
+          <p class="muted">We build, deploy, and train — then refine with data so your funnel becomes a self-improving asset. Clients typically recover their setup investment within weeks because the system boosts lead velocity and qualification.</p>
+
+          <h4 style="margin-top:18px">Why choose us</h4>
+          <ul style="color:var(--muted);margin-top:8px;line-height:1.6">
+            <li>Rapid deployments — launch in ~7 days</li>
+            <li>USD pricing for international clients</li>
+            <li>Template-first for scale, custom where needed</li>
+          </ul>
+        </div>
+
+        <aside id="contact" class="card" aria-labelledby="contact-title" role="form">
+          <h3 id="contact-title">Start a Conversation</h3>
+          <p class="muted">No hard sell. Book a 20-minute strategy call so I can understand your top growth blocker.</p>
+
+          <form id="leadForm" onsubmit="handleForm(event)" aria-label="Contact form">
+            <input type="text" id="name" name="name" placeholder="Your name *" required aria-required="true" />
+            <input type="email" id="email" name="email" placeholder="Email *" required />
+            <input type="text" id="business" name="business" placeholder="Business / Website (optional)" />
+            <textarea id="message" name="message" placeholder="Tell me briefly what you need *" required></textarea>
+
+            <div class="form-send">
+              <button type="submit" class="cta-primary">Send & Book Call</button>
+              <button type="button" class="btn-secondary" onclick="openDemo()">Try Demo</button>
+            </div>
+
+            <div id="formStatus" style="margin-top:10px;font-size:0.95rem;color:var(--muted)"></div>
+          </form>
+
+        </aside>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="reveal">
+      <div class="container">
+        <div style="display:flex;align-items:center;justify-content:center;gap:18px;flex-wrap:wrap">
+          <div class="muted">© 2025 Tundr. </div>
+          <div class="muted">•</div>
+          <div class="muted">Privacy • Terms</div>
+          <div class="muted">•</div>
+          <div class="muted">hellotundr@gmail.com</div>
+        </div>
+      </div>
+    </footer>
+
+  </main>
+
+  <script>
+    // Smooth reveal using IntersectionObserver
+    const revealEls = document.querySelectorAll('.reveal');
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); }
+      });
+    }, { threshold: 0.12 });
+
+    revealEls.forEach(el => io.observe(el));
+
+    // Demo actions (for the demo chatbot mock)
+    function fakeAction(type){
+      const status = document.getElementById('formStatus');
+      if(type === 'programs') status.textContent = 'We recommend: Business Growth Accelerator — built for coaches ready to scale.';
+      if(type === 'book') { scrollToContact(); status.textContent = 'Opening booking section below...'; }
+      if(type === 'faq') status.textContent = 'FAQ: Setup takes ~7 days. Pricing starts at $500 setup + monthly maintenance.';
+      setTimeout(()=> status.textContent = '', 6500);
+    }
+
+    // Scroll to contact
+    function scrollToContact(){
+      const el = document.getElementById('contact');
+      if(el) el.scrollIntoView({behavior:'smooth', block:'center'});
+    }
+
+    // Open demo (for now, scroll + highlight)
+    function openDemo(){
+      alert('Demo: You can create a live Tidio/Manychat demo and embed it here. This button is a placeholder.');
+    }
+
+    // Pricing placeholder
+    function openPricing(){ alert('Pricing: Setup \$500–\$1500; Monthly maintenance \$200–\$500. Contact to customize.'); }
+
+    // Form handler: constructs a mailto link as a no-backend fallback.
+    function handleForm(e){
+      e.preventDefault();
+      const name = document.getElementById('name').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const business = document.getElementById('business').value.trim();
+      const message = document.getElementById('message').value.trim();
+
+      const subject = encodeURIComponent('New lead: ' + name);
+      const body = encodeURIComponent(
+        `Name: ${name}\nEmail: ${email}\nBusiness/Website: ${business}\n\nMessage:\n${message}`
+      );
+
+      // mailto fallback — replace hello@your-agency.com with your email address
+      const mail = 'mailto:hello@your-agency.com?subject=' + subject + '&body=' + body;
+      // open mail client
+      window.location.href = mail;
+
+      // show small confirmation
+      const status = document.getElementById('formStatus');
+      status.textContent = 'Opening your mail app to send the message — if you prefer, email hello@your-agency.com directly.';
+      setTimeout(()=> status.textContent = '', 8000);
+    }
+
+    // Accessibility: focus visible outline when keyboard used
+    (function(){ let mouseDown=false; window.addEventListener('mousedown',()=>mouseDown=true); window.addEventListener('keydown',()=>mouseDown=false); document.body.addEventListener('focusin', e=>{ if(!mouseDown) e.target.style.outline='3px solid rgba(123,44,191,0.28)'; }); document.body.addEventListener('focusout', e=>{ e.target.style.outline='none'; }); })();
+  </script>
+</body>
+</html>
